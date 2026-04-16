@@ -1,13 +1,13 @@
-package com.Ehms;
+package com.example.Hostel;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class EhmsApplication {
+public class HostelApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(EhmsApplication.class, args);
+		SpringApplication.run(HostelApplication.class, args);
 	}
 
 }

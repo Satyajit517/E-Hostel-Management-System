@@ -1,10 +1,10 @@
-package com.Ehms;
+package com.example.Hostel;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class EhmsApplicationTests {
+class HostelApplicationTests {
 
 	@Test
 	void contextLoads() {
