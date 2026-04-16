@@ -1,0 +1,162 @@
+/* File: src/components/auth/Login.css */
+
+.login-page-bg {
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    
+    /* A very clean, soft base color */
+    background-color: #f8fafc;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glowing Blue Orb - Top Left */
+.login-page-bg::before {
+    content: '';
+    position: absolute;
+    top: -15%;
+    left: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.25) 0%, rgba(14, 165, 233, 0) 70%);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* Glowing Teal Orb - Bottom Right */
+.login-page-bg::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    right: -10%;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(20, 184, 166, 0.2) 0%, rgba(20, 184, 166, 0) 70%);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    border-radius: 24px;
+    
+    /* Frosted Glass Effect */
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+    
+    /* Ensure the card sits ON TOP of the glowing orbs */
+    position: relative;
+    z-index: 10;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    color: var(--text-dark);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.login-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.role-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.role-card svg { stroke: var(--text-muted); transition: all 0.25s ease; }
+
+.role-card:hover { 
+    border-color: #cbd5e1; 
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.role-card.active {
+    border-color: var(--primary-teal);
+    background-color: var(--teal-light);
+    color: var(--primary-teal);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(18, 74, 65, 0.1);
+}
+
+.role-card.active svg { stroke: var(--primary-teal); }
+
+.input-group { margin-bottom: 20px; }
+
+.input-group input {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 14px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+}
+
+.input-group input:focus {
+    background-color: #ffffff;
+    border-color: var(--primary-teal);
+    box-shadow: 0 0 0 4px rgba(18, 74, 65, 0.1);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary-teal);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(18, 74, 65, 0.2);
+}
+
+.login-btn:hover { 
+    background-color: var(--primary-teal-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(18, 74, 65, 0.3);
+}
+
+.login-btn:active { transform: translateY(1px); }
