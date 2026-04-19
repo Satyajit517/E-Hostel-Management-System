@@ -19,6 +19,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             User admin = new User();
             admin.setName("Super Admin");
             admin.setUID(12502223L);
+            admin.setUsername("admin");  // 🔥 MUST ADD
             admin.setEmail("admin@hostel.com");
             // Inside your DatabaseSeeder run() method:
             admin.setPassword(new BCryptPasswordEncoder().encode("admin123"));

@@ -1,24 +1,45 @@
 // File: src/components/auth/Login.jsx
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import api from '../../services/api';
 import './Login.css';
 
 const Login = () => {
     const [role, setRole] = useState('');
     const [credentials, setCredentials] = useState({ username: '', password: '' });
+    const [error, setError] = useState('');
     const navigate = useNavigate();
 
-    const handleLogin = (e) => {
+    const handleLogin = async (e) => {
         e.preventDefault();
-        if (!role) return alert('Please select a role first.');
+        setError('');
+        if (!role) return setError('Please select a role first.');
+
+        try {
+            // 1. Hit the Spring Boot Auth Controller
+            const response = await api.post('/auth/login', credentials);
+            
+            // 2. Extract data from your updated AuthResponse
+            const { token, id, role: backendRole, name } = response.data;
+
+            // 3. Verify they selected the correct portal for their account
+            if (role !== backendRole) {
+                return setError(`Access Denied. This email is registered as a ${backendRole}.`);
+            }
 
         // Mock Login Routing
-        localStorage.setItem('token', 'dummy-token');
-        localStorage.setItem('role', role);
+        localStorage.setItem('token', token);
+        localStorage.setItem('userId', id);
+        localStorage.setItem('userName', name);
+        localStorage.setItem('role', backendRole);
 
-        if (role === 'ADMIN') navigate('/admin');
-        else if (role === 'WARDEN') navigate('/warden');
-        else if (role === 'STUDENT') navigate('/student');
+        if (backendRole === 'ADMIN') navigate('/admin');
+        else if (backendRole === 'WARDEN') navigate('/warden');
+        else if (backendRole === 'STUDENT') navigate('/student');
+        }catch(err){
+            console.error(err);
+            setError('Invalid Username or Password!');
+        }
     };
 
     return (

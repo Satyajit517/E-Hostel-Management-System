@@ -38,7 +38,7 @@
 // File: src/components/auth/ProtectedRoute.jsx
 import React from 'react';
 import { Navigate } from 'react-router-dom';
-// import { jwtDecode } from 'jwt-decode'; // Commented out for frontend testing
+ import { jwtDecode } from 'jwt-decode'; // Commented out for frontend testing
 
 const ProtectedRoute = ({ children, allowedRoles }) => {
     const token = localStorage.getItem('token');
@@ -46,12 +46,13 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
 
     // 1. Check if ANY token exists (bypass the strict JWT format check)
     if (!token) {
+        console.log("No token Found");
         return <Navigate to="/" replace />;
     }
 
-    /* ==========================================
-       REAL JWT VALIDATION (COMMENTED OUT FOR NOW)
-       ==========================================
+    // ==========================================
+    //   REAL JWT VALIDATION (COMMENTED OUT FOR NOW)
+      // ==========================================
     try {
         const decodedToken = jwtDecode(token);
         const currentTime = Date.now() / 1000;
@@ -64,7 +65,7 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
         localStorage.clear();
         return <Navigate to="/" replace />;
     }
-    ========================================== */
+    //========================================== */
 
     // 2. Check if the user's role matches the allowed roles for this route
     if (allowedRoles && !allowedRoles.includes(userRole)) {

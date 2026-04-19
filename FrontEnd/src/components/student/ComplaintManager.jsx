@@ -23,34 +23,22 @@ const ComplaintManager = () => {
     };
 
     const handleSubmit = async (e) => {
-        e.preventDefault();
-        setMessage({ text: '', type: '' });
+    e.preventDefault();
+    
+    // Grab the logged-in student's ID from local storage
+    const studentId = localStorage.getItem('userId');
 
-        try {
-            // Frontend testing mock: If backend isn't connected, we just simulate adding it to the list
-            if (localStorage.getItem('token') === 'dummy-token') {
-                const newComplaint = {
-                    id: Date.now(),
-                    subject: formData.subject,
-                    description: formData.description,
-                    status: 'OPEN',
-                    createdAt: new Date().toISOString()
-                };
-                setComplaints([newComplaint, ...complaints]);
-                setMessage({ text: 'Complaint submitted successfully!', type: 'success' });
-                setFormData({ subject: '', description: '' });
-                return;
-            }
-
-            // Real backend code
-            await api.post('/student/complaints', formData);
-            setMessage({ text: 'Complaint submitted successfully!', type: 'success' });
-            setFormData({ subject: '', description: '' }); 
-            fetchComplaints(); 
-        } catch (error) {
-            setMessage({ text: 'Failed to submit complaint. Please try again.', type: 'error' });
-        }
-    };
+    try {
+        // Hits: POST http://localhost:8080/api/student/complaint/{studentId}
+        await api.post(`/student/complaint/${studentId}`, formData);
+        
+        alert("Complaint submitted!");
+        // Fetch updated complaints here...
+        
+    } catch (error) {
+        console.error("Failed to submit", error);
+    }
+};
 
     return (
         <div>
